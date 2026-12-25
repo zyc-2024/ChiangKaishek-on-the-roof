@@ -38,7 +38,10 @@ namespace DancingLineFanmade.UI
         private void ApplyQualitySettings()
         {
             post = FindObjectOfType<PostProcessVolume>();
-            LevelManager.SetFPSLimit(int.MaxValue);
+            // Keep the limit finite and positive: on macOS the player computes
+            // the NSTimer interval as 1 / targetFrameRate, and int.MaxValue
+            // rounds the interval down to 0, which crashes CFRunLoop.
+            LevelManager.SetFPSLimit(1200);
             
             if (id == 0)
                 QualitySettings.shadows = ShadowQuality.Disable;

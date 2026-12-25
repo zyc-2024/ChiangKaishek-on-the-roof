@@ -179,6 +179,9 @@ namespace DancingLineFanmade.Level
 
         public static void SetFPSLimit(int frame)
         {
+            // The macOS player divides by this value to get its NSTimer interval.
+            // Keep it positive and bounded so the interval can never become zero.
+            frame = Mathf.Clamp(frame, 1, 1200);
             QualitySettings.vSyncCount = 0;
             Application.targetFrameRate = frame;
         }
